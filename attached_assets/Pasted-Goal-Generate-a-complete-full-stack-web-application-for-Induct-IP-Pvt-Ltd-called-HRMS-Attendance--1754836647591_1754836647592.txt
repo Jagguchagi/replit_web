@@ -1,0 +1,167 @@
+Goal: Generate a complete full-stack web application for Induct IP Pvt Ltd called HRMS (Attendance & Leave Management).
+Output must contain two folders:
+
+frontend → React.js + Tailwind CSS (UI)
+
+backend → Node.js + Express.js (API)
+These must be fully connected so the frontend calls the backend APIs without needing extra code changes after download.
+
+Important Note: Backend is meant for external deployment (Render/Heroku). Do not integrate Supabase. Use MongoDB for database.
+
+Tech Stack:
+
+Frontend: React.js, Tailwind CSS, Axios, React Router
+
+Backend: Node.js, Express.js, JWT Authentication, bcrypt password hashing
+
+Database: MongoDB (via Mongoose ODM)
+
+Hosting: Firebase (frontend) + Render/Heroku (backend)
+
+Database Collections:
+
+users → Admin & Employee profiles, login credentials, leave balances
+
+attendance → Daily check-in/check-out logs, hours worked, status (present, late, half-day, leave)
+
+leaves → Leave applications with type, status, reason, and dates
+
+departments → Department names and IDs
+
+User Roles & Features:
+
+1. Admin Panel
+
+Secure login (email + password)
+
+Add, edit, delete employee details (name, employee ID, department, designation, email, joining date)
+
+View and edit attendance of any employee
+
+View monthly attendance & leave summary per employee
+
+Approve/reject leave requests with comments
+
+Edit annual leave allocation per employee
+
+Export attendance & leave data as CSV/Excel
+
+Dashboard with quick stats (total employees, present today, on leave, late arrivals)
+
+2. Employee Portal
+
+Secure login (employee ID + password)
+
+Mark own attendance (Check-In / Check-Out with timestamps)
+
+View personal attendance history (calendar view)
+
+Apply for leave (type, dates, reason)
+
+View leave balance and leave application history
+
+Cancel pending leave requests before approval
+
+Update personal profile details (except employee ID)
+
+Attendance Logic:
+
+Track check-in/check-out times
+
+Auto-calculate hours worked per day
+
+Highlight late arrivals & early checkouts
+
+Allow admin to mark leave, holiday, half-day manually
+
+Leave Logic:
+
+Leave types: Casual, Sick, Paid, Unpaid
+
+Track allocated, used, and remaining leave days
+
+Notify employee on leave approval/rejection
+
+Security & Authentication:
+
+JWT-based role authentication (Admin/Employee)
+
+bcrypt password hashing
+
+Protected routes for both frontend and backend
+
+Input validation and CORS setup
+
+Frontend Pages:
+
+Login Page (role-based redirect)
+
+Admin Dashboard (with charts & stats)
+
+Employee Dashboard
+
+Employee Management (CRUD)
+
+Attendance Management (mark, edit, view)
+
+Leave Management (apply, approve/reject, edit)
+
+Profile Page
+
+Reports & Export Page
+
+Responsive and mobile-friendly UI with dark mode toggle
+
+Backend API Endpoints:
+
+/auth/login – Login for admin/employee
+
+/auth/register – Create new employee (admin only)
+
+/attendance – Mark and fetch attendance records
+
+/leaves – Apply for leave, fetch leave requests, approve/reject
+
+/users – Manage employees and profiles
+
+/reports – Export data
+
+Development Instructions:
+
+Create two separate folders: frontend and backend.
+
+Frontend:
+
+Use Axios for API calls, base URL stored in .env.
+
+Include authentication handling for Admin and Employee.
+
+Add Tailwind CSS for styling, React Router for navigation.
+
+Backend:
+
+Use Express.js with Mongoose to connect to MongoDB.
+
+Store MongoDB URI, JWT secret, and other config in .env.
+
+Include authentication, attendance, and leave management routes.
+
+Seed script to insert 1 Admin and 2 sample Employees on first run.
+
+Deployment Ready:
+
+Include .env.example files for both frontend and backend.
+
+Include README.md with setup, local run, and deployment instructions for Firebase (frontend) and Render/Heroku (backend).
+
+Ensure API routes are already wired to the frontend before delivering.
+
+Expected Output:
+
+Complete source code in two separate folders: frontend and backend.
+
+Backend connects to MongoDB Atlas.
+
+Frontend ready to be deployed on Firebase Hosting.
+
+Fully functional attendance & leave management system with role-based access.
